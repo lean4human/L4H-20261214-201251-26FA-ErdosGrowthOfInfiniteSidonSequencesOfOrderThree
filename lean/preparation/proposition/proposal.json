@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $1\\le a_1<a_2<\\cdots$ be an infinite sequence of integers.",
+      "id": "positive-increasing-sequence",
+      "lean_fragment": "  ∀ a : ℕ → ℕ, 1 ≤ a 0 → StrictMono a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two finite sets $I,J$ of positive indices, each of cardinality at most three, $\\sum_{i\\in I}a_i=\\sum_{j\\in J}a_j$ implies $I=J$. This is the definition of a $B_3$ sequence used in the 1980 paper. Each index can occur once per sum, and sums with different numbers of terms are compared as well. The empty sum has value zero.",
+      "id": "zero-one-short-sums",
+      "lean_fragment": "    (∀ I J : Finset ℕ, I.card ≤ 3 → J.card ≤ 3 →\n      I.sum a = J.sum a → I = J) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following hold for every infinite sequence satisfying the assumptions?\n$$\\limsup_{k\\to\\infty}\\frac{a_k}{k^3}=+\\infty$$",
+      "id": "universal-cubic-growth",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ, 1 ≤ a 0 → StrictMono a →\n    (∀ I J : Finset ℕ, I.card ≤ 3 → J.card ≤ 3 →\n      I.sum a = J.sum a → I = J) →\n    ∀ C K : ℕ, ∃ k : ℕ, K ≤ k ∧ C * (k + 1) ^ 3 < a k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，对每个正实数 $C$ 和每个正整数 $K$，都存在 $k\\ge K$ 使 $a_k>Ck^3$。",
+      "id": "index-and-thresholds",
+      "lean_fragment": "    ∀ C K : ℕ, ∃ k : ℕ, K ≤ k ∧ C * (k + 1) ^ 3 < a k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A=\\{a_1,a_2,\\ldots\\}$ and write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$ for each positive integer $N$. The same question asks whether the following holds.\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0$$",
+      "id": "counting-equivalence",
+      "lean_fragment": "    ∀ C K : ℕ, ∃ k : ℕ, K ≤ k ∧ C * (k + 1) ^ 3 < a k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f639a4dd192bb3df8a8f9bf862e9e424bbf88026",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target records the original restriction to distinct terms and compares sums of all permitted lengths. It also gives an equivalent counting formulation and identifies the change in indexing used in Lean.",
+      "credit": "S. Sidon introduced the sequence condition and asked how slowly such sequences could grow. Paul Erdős put the specific cubic-growth question in print in 1977 and restated it in his 1980 survey.",
+      "motivation": "How much can uniqueness of short sums constrain the frequency of small terms in an infinite sequence? The question asks whether a sequence can keep its terms within a constant multiple of the cube of the index.",
+      "statement": "Does the following hold for every infinite sequence satisfying the assumptions?\n$$\\limsup_{k\\to\\infty}\\frac{a_k}{k^3}=+\\infty$$\nEquivalently, for every positive real $C$ and every positive integer $K$ there is $k\\ge K$ with $a_k>Ck^3$. Set $A=\\{a_1,a_2,\\ldots\\}$ and write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$ for each positive integer $N$. The same question asks whether the following holds.\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0$$",
+      "title": "Growth of infinite Sidon sequences of order three in Erdős’s original problem"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原刊每个下标至多使用一次及比较所有允许项数的要求，并给出等价的计数表述和 Lean 下标的对照。",
+      "credit": "S. Sidon 提出了序列条件并询问这类序列能增长得多慢。Paul Erdős 于 1977 年发表了具体的三次增长问题，并在 1980 年的综述中重述。",
+      "motivation": "短和的唯一性会在多大程度上限制无穷序列中小项的密度？三次增长的归一化检验序列能否在所有充分大的下标保持同一数量级的增长上界。",
+      "statement": "下述条件下的每个无穷序列是否都满足下式？\n$$\\limsup_{k\\to\\infty}\\frac{a_k}{k^3}=+\\infty$$\n等价地，对每个正实数 $C$ 和每个正整数 $K$，都存在 $k\\ge K$ 使 $a_k>Ck^3$。令 $A=\\{a_1,a_2,\\ldots\\}$。对每个正整数 $N$，记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。原问也等价于下式。\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0$$",
+      "title": "Erdős 原问中三阶 Sidon 无穷序列的增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201251-26FA-ErdosGrowthOfInfiniteSidonSequencesOfOrderThree",
+  "review_scope": {
+    "boundary_cases": "Lean 的 k=0 对应原刊第一项，分母仍是一。阈值 C=0 和下界 K=0 均被正值及已有见证覆盖。空和为零，正项保证非空和大于零。",
+    "correspondence": {
+      "conclusion": "结论固定对每条合格序列、每个阈值和每个下标下界存在严格超过阈值的一项。中英文同时陈述等价的计数函数下极限为零。",
+      "correspondence": "Lean 下标加一是原刊下标。实常数可用不小于它的自然常数代替，反向可把自然零阈值提升为正阈值。计数式等价由在序列点取值和取计数界后的首项分别推出。",
+      "definitions": "Er80 第 98 页第一段使用零一系数，非零项数至多三项。冻结稿使用正下标有限集合，Lean 使用从零起算的 Finset 索引。",
+      "hypotheses": "原刊的序列值是从至少一开始的严格递增整数。Lean 全定义的自然数序列配合首项下界、严格递增和成对短和唯一性，恰好给出这类序列。",
+      "reviewer": "site-review-cG9Om-Hym9-mf-6mS1ofTgDsaxBjF6PrwmDKw9P3XDg",
+      "scope": "原刊三阶无穷序列的完整真假命题。更高阶、偶数阶计数界以及固定三项且允许重复加数的目录记法各有各自的文献范围。",
+      "source_statement": "Er77c 第 54 页最后两行与 Er80 第 99 页式 (9) 均询问每条合格无穷三阶序列的三次归一化项是否有无穷上极限。"
+    },
+    "dependencies": "数学对照依赖两份原刊的相应页、固定声明、自然数上取整、有限集合换标及计数函数与序列排序的关系。正式 Lean 检查依赖对应题仓 CI。",
+    "domains": "原刊下标和序列值为正整数，计数在整数 N 趋于无穷时求极限。Lean 的下标为自然数，值在首项条件后自动为正。对正实阈值采用自然上取整。",
+    "nonvacuity": "序列 1, 2, 4, 8, … 严格递增且每个有限子集的和由二进制位唯一恢复，其中也包括全部至多三项的子集和。",
+    "preparer": "site-publication-f639a4dd192bb3df8a8f9bf862e9e424bbf88026",
+    "reviewer": "site-review-cG9Om-Hym9-mf-6mS1ofTgDsaxBjF6PrwmDKw9P3XDg",
+    "source_sha256": "76f896a8c6c6217153b069d2317d3c309e577d0bd8e8599851f41482401dfdf2",
+    "target_digest": "5a62c94e61599d3bf1ce3c348c65e9b74d894c6ea07af38eafab57907046019e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "1980 survey, printed pp. 98–99, opening definition on p. 98 and equation (9) on p. 99. Earlier formulation in the 1977 Number Theory Day chapter, Section 5, printed p. 54.",
+    "path": "README.md",
+    "prior_credit": "S. Sidon introduced the sequence condition and asked about slow growth. Paul Erdős stated the specific cubic-growth assertion in print in 1977 and again in 1980.",
+    "revision": "f639a4dd192bb3df8a8f9bf862e9e424bbf88026",
+    "sha256": "76f896a8c6c6217153b069d2317d3c309e577d0bd8e8599851f41482401dfdf2"
+  },
+  "source_digest": "76f896a8c6c6217153b069d2317d3c309e577d0bd8e8599851f41482401dfdf2",
+  "sources": {
+    "README.md": {
+      "sha256": "76f896a8c6c6217153b069d2317d3c309e577d0bd8e8599851f41482401dfdf2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Lean index k represents the term with index k + 1 in the paper.\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ, 1 ≤ a 0 → StrictMono a →\n    (∀ I J : Finset ℕ, I.card ≤ 3 → J.card ≤ 3 →\n      I.sum a = J.sum a → I = J) →\n    ∀ C K : ℕ, ∃ k : ℕ, K ≤ k ∧ C * (k + 1) ^ 3 < a k\n",
+    "state": "preparing",
+    "target_digest": "5a62c94e61599d3bf1ce3c348c65e9b74d894c6ea07af38eafab57907046019e"
+  },
+  "target_id": "proposition"
+}

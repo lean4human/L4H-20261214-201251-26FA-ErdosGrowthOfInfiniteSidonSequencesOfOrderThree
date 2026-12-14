@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的零下标只是首项的坐标，首项取一在允许范围内。更大的下标均由严格单调得到更大的值。",
+      "clause": "positive-increasing-sequence",
+      "conclusion": "这一条款把论域固定为原刊所用的全部正整数严格递增无穷序列，增长断言在后面的条件给出。",
+      "definitions": "自然数函数在所有下标上有值。严格单调把顺序不同的下标送到顺序同向且互不相等的值。",
+      "dependencies": "从原刊序列到 Lean 函数可把第 k 加一项赋给下标 k，反向把 Lean 函数依序列出即可。",
+      "hypotheses": "首项下界和严格递增共同确保每一项都是正整数，并满足原刊写出的从第一项开始的顺序链。",
+      "nonvacuity": "以指数增长的正整数序列满足这些初始限制，二的幂还满足后续的全部短和条件。",
+      "quantifiers": "最外层对每个全定义的自然数序列作全称量化，正性及严格递增作为进入原问题的前提。",
+      "scope_and_credit": "正整数严格递增序列的设定出现在 Erdős 两篇文章中，1980 年式九前的引导句具体使用这一定义域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可以比较空集、单元素集合、两元素集合和三元素集合。正性保证空和与所有非空和自然区分。",
+      "clause": "zero-one-short-sums",
+      "conclusion": "同一和唯一决定选中的下标集合，跨项数的等和也触发相同要求，忠实保留原刊的短和范围。",
+      "definitions": "Finset 的元素是下标且各记一次。集合求和对每个被选下标取一项，未选下标的系数相当于零。",
+      "dependencies": "把正下标减一会保持每个有限集合的基数并逐项保持和。Lean 用自然数求和，与正整数上的等和一致。",
+      "hypotheses": "两边各自至多有三个下标，各个下标可来自整个序列。严格递增保证下标移位后仍能唯一识别序列项。",
+      "nonvacuity": "二的不同幂之和的唯一性可由二进制展开给出，提供了在无限下标上同时满足全部这些约束的序列。",
+      "quantifiers": "对任意两个有限下标集合分别施加至多三个元素的上界，并在每次出现等和时要求这两个集合相等。",
+      "scope_and_credit": "Erdős 将零一系数的序列条件归功于 Sidon。现代目录的恰好三项多重集允许重复加数，覆盖另一类等和比较。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "给定下界本身可作为见证，增长比较则严格。实数阈值上取整和正下标平移同时保留这两类关系。",
+      "clause": "universal-cubic-growth",
+      "conclusion": "每个尾部的三次比值都超过任意给定界，等价于三次比值的上极限为正无穷。",
+      "definitions": "正整数下标处的三次比值按首项从一计数。Lean 通过乘以正的下标三次幂表达超过某个阈值。",
+      "dependencies": "把实数阈值换成不小于它的自然数，反向把自然零阈值提升到一，再以正的三次幂乘除即可。",
+      "hypotheses": "无限严格递增且首项为正的序列须满足全体至多三项零一和的唯一性，增长结论在这些前提下被询问。",
+      "nonvacuity": "确有合格无穷序列，例如二的非负整数次幂序列的二进制子集和唯一，所以全称的条件有实际对象。",
+      "quantifiers": "所有满足前提的序列都须对任意增长阈值和任意下标下界给出至少一个超过阈值的后续下标。",
+      "scope_and_credit": "Er77c 页末表明 Erdős 期待该命题为真，Er80 式九将同阶的普遍增长问题记为作者尚未证明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 Lean 下界为零，原刊下界取一。若 Lean 阈值为零，原刊阈值可取一。两种情形包含在量词对照中。",
+      "clause": "index-and-thresholds",
+      "conclusion": "将中文的下标下界减一并将实阈值向上取整即可取 Lean 见证，反向将下标下界加一并选正阈值。",
+      "definitions": "在 Lean 下标 k 处的值是原刊第 k 加一项。乘积中的加一将同一偏移应用到归一化所用的三次幂。",
+      "dependencies": "下标平移保持序关系，自然数上取整保持阈值方向。正的立方因子保证交叉相乘保持严格不等号。",
+      "hypotheses": "正的纸面下标保证分母为正，首项为正及严格单调同时保证见证处的序列值为正。",
+      "nonvacuity": "下标映射在自然数与正整数间双射，并且二的非负整数次幂序列给出满足实阈值和自然阈值的见证。",
+      "quantifiers": "每个自然阈值和每个自然下标下界均被量化。中文题面量化所有正实阈值和正整数下界。",
+      "scope_and_credit": "下标和阈值的技术改写服务于 Erdős 式九，与冻结中文阐明的任意尾部和任意正实阈值逐项对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当尺度小于首项时计数是零，超过尺度的首项仍有定义。正尺度使归一化分母始终有效。",
+      "clause": "counting-equivalence",
+      "conclusion": "增长比沿子列趋于无穷时，在相应序列点的计数比趋零。反向取计数界后的第一项，得到立方增长比沿子列趋于无穷。",
+      "definitions": "A(N) 统计正整数 N 以内的序列值。严格递增给出在第 k 项处计数恰为 k，下一项严格大于当前尺度。",
+      "dependencies": "向前使用 A(aₖ)=k，反向使用 k=A(N)+1 和 aₖ>N。加一所带来的倒立方根误差随 N 趋于无穷而消失。",
+      "hypotheses": "严格递增和正整数值使每次计数有限且能按顺序定义下一项。无限性保证计数随尺度趋于无穷。",
+      "nonvacuity": "合格序列有无限多个不同的正整数值，沿趋于无穷的尺度计数也会趋于无穷，故两项子列构造都具有任意大的索引。",
+      "quantifiers": "对任一固定的合格无穷序列，任意尾部的三次增长阈值条件等价于存在趋于无穷的计数尺度序列且密度趋零。",
+      "scope_and_credit": "这一计数表述是原刊三次比值结论的等价改写，保留同一零一短和前提。目录在类似计数结论上采用多重集前提。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb390349075fd8c2cff2534f82691804d7c1dc83b2ad1fb5c277a3bd8347cb78",
+  "repository": "lean4human/L4H-20261214-201251-26FA-ErdosGrowthOfInfiniteSidonSequencesOfOrderThree",
+  "reviewer_operation": "site-review-cG9Om-Hym9-mf-6mS1ofTgDsaxBjF6PrwmDKw9P3XDg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1977 年第 54 页从节首零一系数条件到页末公开未证的三次增长断言可连贯追踪。1980 年第 98 页首段明确指定短和的长度和系数，第 99 页式 (9) 给出原结论。冻结稿与 Lean 保留正的严格递增无穷序列、全部零一短和之间的唯一性、对所有此类序列的立方增长上极限、以及从一到零的下标转换。计数形式可在同一序列上双向推出，与原问题一起由一个封闭命题的证明或否证判定。",
+  "source_digest": "76f896a8c6c6217153b069d2317d3c309e577d0bd8e8599851f41482401dfdf2",
+  "target_id": "proposition"
+}
