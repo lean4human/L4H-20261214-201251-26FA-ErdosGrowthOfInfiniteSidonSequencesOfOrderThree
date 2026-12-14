@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201251-26FA-ErdosGrowthOfInfiniteSidonSequencesOfOrderThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5a62c94e61599d3bf1ce3c348c65e9b74d894c6ea07af38eafab57907046019e",
+      "source": {
+        "revision": "8f5902f6dd3cad5fdde3f89a03d0ac83789c9e45",
+        "path": "README.md",
+        "sha256": "345222eadd35191bb05eba891aeb531e43308ac5a26ce8256780c43f93ee5d1e",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "1980 survey, printed pp. 98–99, opening definition on p. 98 and equation (9) on p. 99. Earlier formulation in the 1977 Number Theory Day chapter, Section 5, printed p. 54.",
+        "prior_credit": "S. Sidon introduced the sequence condition and asked about slow growth. Paul Erdős stated the specific cubic-growth assertion in print in 1977 and again in 1980."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following hold for every infinite sequence satisfying the assumptions?\n$$\\limsup_{k\\to\\infty}\\frac{a_k}{k^3}=+\\infty$$\nEquivalently, for every positive real $C$ and every positive integer $K$ there is $k\\ge K$ with $a_k>Ck^3$. Set $A=\\{a_1,a_2,\\ldots\\}$ and write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$ for each positive integer $N$. The same question asks whether the following holds.\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0$$",
+          "title": "Growth of infinite Sidon sequences of order three in Erdős’s original problem",
+          "value": "The target records the quantifiers of Erdős’s cubic-growth question and the zero-one restriction on the sums. A proof or counterexample decides the normalization question for the entire class specified in the original paper."
+        },
+        "zh": {
+          "statement": "下述条件下的每个无穷序列是否都满足下式？\n$$\\limsup_{k\\to\\infty}\\frac{a_k}{k^3}=+\\infty$$\n等价地，对每个正实数 $C$ 和每个正整数 $K$，都存在 $k\\ge K$ 使 $a_k>Ck^3$。令 $A=\\{a_1,a_2,\\ldots\\}$。对每个正整数 $N$，记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。原问也等价于下式。\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0$$",
+          "title": "Erdős 原问中三阶 Sidon 无穷序列的增长",
+          "value": "固定 Erdős 三次增长问题的量词和零一系数定义。证明或反例可判定原文所定义的整类无穷序列的归一化计数下极限问题。"
+        }
+      }
+    }
+  }
 }
